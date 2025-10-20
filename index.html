@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id"> <!--bahasa indo-->
+<head>
+    <meta charset="UTF-8"><!--suport bahasa indo-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><!--responsif ke hp-->
+    <title>Jelajahi keindahan indonesia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--navigasi bar-->
+    <nav>
+        <div class="logo">🏝️ Jelajah Indahnya indonesia</div>
+        <ul class="nav-links">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#destinations">Destinasi</a></li>
+            <li><a href="#about">Tentang Kami</a></li>
+        </ul>
+    </nav>
+
+    <!--slider--> 
+    <section id="home" class="hero-slider">
+        <div class="slide active" style="background-image: url('image/Keindahanindonesia.jpg');">
+            <div class="slide-content">
+                <h1>Jelajahi Keindahan Indonesia</h1>
+                <p>Temukan destinasi wisata menakjubkan di seluruh Nusantara</p>
+                <button class="cta-button" onclick="scrollToDestinations()"><!--fungsi javascript kalo tombol di klik-->
+                    Mulai Petualangan
+                </button>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('image/pantaieksotifkuta.jpg');">
+            <div class="slide-content">
+                <h1>Pantai Eksotis Indonesia</h1>
+                <p>Rasakan sensasi pasir putih dan ombak yang menenangkan</p>
+                <button class="cta-button" onclick="scrollToDestinations()">
+                    Eksplorasi Sekarang
+                </button>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('image/gunungpegunungan.jpg');">
+            <div class="slide-content">
+                <h1>Gunung & Pegunungan</h1>
+                <p>Taklukkan puncak tertinggi dan saksikan pemandangan spektakuler</p>
+                <button class="cta-button" onclick="scrollToDestinations()">
+                    Lihat Destinasi
+                </button>
+            </div>
+        </div>
+        <!--tombol panah kiri kanan-->
+        <button class="slider-arrow prev" onclick="changeSlide(-1)">❮</button>
+        <button class="slider-arrow next" onclick="changeSlide(1)">❯</button>
+        <!--titik navigasi slider-->
+        <div class="slider-nav">
+            <span class="slider-dot active" onclick="goToSlide(0)"></span>
+            <span class="slider-dot" onclick="goToSlide(1)"></span>
+            <span class="slider-dot" onclick="goToSlide(2)"></span>
+        </div>
+    </section>
+
+    <!--section destinasi-->
+    <section id="destinations" class="destinations">
+        <h2 class="section-title">Destinasi Populer</h2>
+        <div class="destination-grid">
+            
+            <!-- Card 1: Pantai Kuta -->
+            <div class="destination-card" onclick="openModal('kuta')">
+                <div class="destination-img" style="background-image: url('image/kutabali.jpg');"></div>
+                <div class="destination-info">
+                    <h3>Pantai Kuta, Bali</h3>
+                    <p>Nikmati sunset spektakuler di salah satu pantai paling terkenal di Indonesia.</p>
+                    <span class="destination-tag">Pantai</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Gunung Bromo -->
+            <div class="destination-card" onclick="openModal('bromo')">
+                <div class="destination-img" style="background-image: url('image/gunungbromo.jpg');"></div>
+                <div class="destination-info">
+                    <h3>Gunung Bromo, Jawa Timur</h3>
+                    <p>Saksikan keajaiban sunrise di atas lautan pasir dengan latar gunung berapi.</p>
+                    <span class="destination-tag">Gunung</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Danau Toba -->
+            <div class="destination-card" onclick="openModal('toba')">
+                <div class="destination-img" style="background-image: url('image/danautoba.jpg');"></div>
+                <div class="destination-info">
+                    <h3>Danau Toba, Sumatera Utara</h3>
+                    <p>Danau vulkanik terbesar di Asia Tenggara dengan Pulau Samosir di tengahnya.</p>
+                    <span class="destination-tag">Danau</span>
+                </div>
+            </div>
+
+            <!-- Card 4: Pulau Komodo -->
+            <div class="destination-card" onclick="openModal('komodo')">
+                <div class="destination-img" style="background-image: url('image/pulaukomodo.jpg');"></div>
+                <div class="destination-info">
+                    <h3>Pulau Komodo, NTT</h3>
+                    <p>Rumah bagi komodo, kadal terbesar di dunia.</p>
+                    <span class="destination-tag">Pulau</span>
+                </div>
+            </div>
+
+            <!-- Card 5: Borobudur -->
+            <div class="destination-card" onclick="openModal('borobudur')">
+                <div class="destination-img" style="background-image: url('image/borobudur.jpg');"></div>
+                <div class="destination-info">
+                    <h3>Candi Borobudur, Jawa Tengah</h3>
+                    <p>Candi Buddha terbesar di dunia dan warisan dunia UNESCO.</p>
+                    <span class="destination-tag">Sejarah</span>
+                </div>
+            </div>
+
+            <!-- Card 6: Raja Ampat -->
+            <div class="destination-card" onclick="openModal('rajaampat')">
+                <div class="destination-img" style="background-image: url('image/rajaampat.jpg');"></div>
+                <div class="destination-info">
+                    <h3>Raja Ampat, Papua Barat</h3>
+                    <p>Surga bagi para penyelam dengan keanekaragaman hayati laut terkaya.</p>
+                    <span class="destination-tag">Diving</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- About tim -->
+    <section id="about" class="about">
+        <h2 class="section-title">Tentang Kami</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; color: #666;">
+            Kami adalah tim siswa smk 3 metro yang bersemangat dalam mempromosikan keindahan wisata Indonesia.
+        </p>
+        
+        <div class="team-container">
+            <div class="team-member">
+                <div class="team-avatar" style="background-image: url('image/firdan.jpg');"></div>
+                <div class="team-name">Firdan</div>
+              
+            </div>
+
+            <div class="team-member">
+                <div class="team-avatar" style="background-image: url('image/profile.jpg');"></div>
+                <div class="team-name">Fandy</div>
+               
+            </div>
+
+            <div class="team-member">
+                <div class="team-avatar" style="background-image: url('image/wahyu.jpg');"></div>
+                <div class="team-name">Wahyu</div>
+               
+            </div>
+
+            <div class="team-member">
+                <div class="team-avatar" style="background-image: url('image/gilas.jpg');"></div>
+                <div class="team-name">Gilas</div>
+             
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Jelajah Nusantara. Dibuat dengan ❤️ oleh Tim Firdan, Fandy, Wahyu, dan Gilas</p>
+    </footer>
+    <!-- saat di klik konten di isi java script -->
+    <div id="destinationModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <div id="modalHeader" class="modal-header"></div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+    <script src="javascript.js"></script>
+</body>
+</html>
